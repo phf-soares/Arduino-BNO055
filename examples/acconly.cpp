@@ -6,11 +6,13 @@
 #include <Arduino.h>
 #include "BNO055.h"
 
-const byte I2C_ADDRESS = 0x28;
+const byte I2C_ADDRESS = 0x29;
+const uint32_t BAUD_RATE = 1500000;
 
 BNO055 sensor(I2C_ADDRESS, &Wire);
 
 void setup() {
+    Serial.begin(BAUD_RATE);
     Wire.begin();
     sensor.begin();
     sensor.setOperationMode(CONFIGMODE);

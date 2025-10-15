@@ -6,7 +6,7 @@
 #include "unity.h"
 #include "BNO055.h"
 
-const byte I2C_ADDRESS = 0x28;
+const byte I2C_ADDRESS = 0x29;
 
 BNO055 sensor(I2C_ADDRESS, &Wire);
 
@@ -34,7 +34,7 @@ void test_BNO055_PowerMode() {
 
     // set the operation mode to something other than configmode to test that the method
     // properly sets the power mode (see setPowerMode comments for details)
-    TEST_ASSERT_TRUE(sensor.setOperationMode(ACCONLY))
+    TEST_ASSERT_TRUE(sensor.setOperationMode(ACCONLY));
 
     TEST_ASSERT_TRUE(sensor.setPowerMode(SUSPEND));
     TEST_ASSERT_EQUAL(SUSPEND, sensor.getPowerMode());
